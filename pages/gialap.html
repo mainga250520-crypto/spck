@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studyshare - Trang Giả Lập Luồng B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #fdf6f8;
+      color: #4a2532;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border: 1px solid #f7eaee;
+      border-radius: 18px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(138, 80, 98, 0.07);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: #6d2e42;
+    }
+
+    .session-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12.5px;
+      background: #fce8ee;
+      color: #6d2e42;
+    }
+
+    .badge.mod {
+      background: #e05a7a;
+      color: #ffffff;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary {
+      background: #e05a7a;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #c94867;
+    }
+
+    .btn-soft {
+      background: #fce8ee;
+      color: #6d2e42;
+    }
+
+    .btn-soft:hover {
+      background: #f6d5df;
+    }
+
+    .btn-danger {
+      background: #ffe4ea;
+      color: #a61b3c;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      background: #ffffff;
+      border: 1.5px solid #f0dce2;
+      color: #8a6d76;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: #e05a7a;
+      border-color: #e05a7a;
+      color: #ffffff;
+    }
+
+    .panel {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #f7eaee;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(138, 80, 98, 0.07);
+      margin-bottom: 20px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card-box {
+      background: #faf7f8;
+      border: 1.5px solid #f0dce2;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #6d2e42;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 15.5px;
+      color: #6d2e42;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #f0dce2;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 13.5px;
+      color: #4a2532;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #e05a7a;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .doc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .doc-card {
+      background: #faf7f8;
+      border: 1.5px solid #f0dce2;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .doc-meta {
+      font-size: 12px;
+      color: #8a6d76;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      background: #fce8ee;
+      color: #6d2e42;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .pill.pending { background: #fff3cd; color: #7c5800; }
+    .pill.approved { background: #dcfce7; color: #166534; }
+    .pill.rejected { background: #ffe4e6; color: #9f1239; }
+
+    .doc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: #fce8ee;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: #e05a7a;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: #6d2e42;
+      margin-top: 4px;
+    }
+
+    .item-row {
+      background: #faf7f8;
+      border: 1.5px solid #f0dce2;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: #8a6d76;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">📖 STUDYSHARE — Giả Lập Luồng B</div>
+      <div class="session-box">
+        <span id="current-user-info">Đang xem với tư cách <strong>Khách thăm (Guest)</strong></span>
+        <span id="current-role-badge" class="badge">GUEST</span>
+        <button class="btn btn-soft" onclick="quickSwitchRole('guest')">Về Guest</button>
+        <button class="btn btn-soft" onclick="quickSwitchRole('user')">Test User</button>
+        <button class="btn btn-soft" onclick="quickSwitchRole('moderator')">Test Moderator</button>
+        <button id="btn-logout" class="btn btn-danger" style="display:none;" onclick="logout()">Đăng xuất</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" id="nav-auth" onclick="openPanel('auth')">1. Đăng nhập / Đăng ký</button>
+      <button class="nav-tab" id="nav-docs" onclick="openPanel('docs')">2. Kho tài liệu</button>
+      <button class="nav-tab" id="nav-mod" onclick="openPanel('mod')">3. Kiểm duyệt & Báo cáo</button>
+    </nav>
+
+    <!-- 1. AUTH -->
+    <section id="panel-auth" class="panel active">
+      <h2>Xác thực & Phân vai trò (Guest / User / Moderator)</h2>
+      <div class="grid-2">
+        <div class="card-box">
+          <h3>Đăng nhập</h3>
+          <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label>Email hoặc Tên đăng nhập</label>
+              <input type="text" id="login-id" placeholder="mod@studyshare.vn hoặc user@studyshare.vn" required />
+            </div>
+            <div class="form-group">
+              <label>Mật khẩu</label>
+              <input type="password" id="login-pass" placeholder="Mật khẩu: 123" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập</button>
+          </form>
+          <p class="hint">
+            Tài khoản mẫu: <strong>mod@studyshare.vn / 123</strong> (Moderator) hoặc <strong>user@studyshare.vn / 123</strong> (User).
+          </p>
+        </div>
+
+        <div class="card-box">
+          <h3>Đăng ký tài khoản mới (Mặc định role: user)</h3>
+          <form onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label>Họ và tên</label>
+              <input type="text" id="reg-name" placeholder="Ví dụ: Minh Anh" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="reg-email" placeholder="minhanh@studyshare.vn" required />
+            </div>
+            <div class="form-group">
+              <label>Mật khẩu</label>
+              <input type="password" id="reg-pass" placeholder="Tạo mật khẩu" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Đăng ký</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KHO TÀI LIỆU -->
+    <section id="panel-docs" class="panel">
+      <h2>Kho tài liệu học tập</h2>
+
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Tìm theo tên tài liệu hoặc tác giả..." oninput="renderDocs()" />
+        <select id="topic-filter" onchange="renderDocs()">
+          <option value="all">Tất cả chủ đề</option>
+          <option value="Lập trình Web">Lập trình Web</option>
+          <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+          <option value="Kỹ năng học tập">Kỹ năng học tập</option>
+        </select>
+        <select id="sort-select" onchange="renderDocs()">
+          <option value="newest">Mới nhất</option>
+          <option value="downloads">Lượt tải nhiều nhất</option>
+          <option value="title">Tên A → Z</option>
+        </select>
+        <button class="btn btn-soft" onclick="resetFilters()">Xóa lọc</button>
+      </div>
+
+      <div id="share-box" class="card-box" style="margin-bottom:18px;">
+        <h3>Chia sẻ tài liệu mới</h3>
+        <form onsubmit="handleShareDoc(event)" class="toolbar" style="margin-bottom:0; grid-template-columns: 2fr 1fr 1fr auto;">
+          <input type="text" id="doc-title" placeholder="Tên tài liệu (VD: Slide JS thuần)" required />
+          <select id="doc-topic">
+            <option value="Lập trình Web">Lập trình Web</option>
+            <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+            <option value="Kỹ năng học tập">Kỹ năng học tập</option>
+          </select>
+          <select id="doc-visibility">
+            <option value="Public">Public</option>
+            <option value="Friends">Friends</option>
+            <option value="Only Me">Only Me</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Đăng tài liệu</button>
+        </form>
+        <p class="hint">Tài liệu mới sẽ vào trạng thái <strong>Chờ duyệt (pending)</strong> để Moderator kiểm duyệt.</p>
+      </div>
+
+      <div id="doc-list" class="doc-list"></div>
+    </section>
+
+    <!-- 3. KIỂM DUYỆT & BÁO CÁO -->
+    <section id="panel-mod" class="panel">
+      <h2>Kiểm duyệt nội dung, xử lý báo cáo & thống kê</h2>
+      <div id="mod-guard" class="card-box" style="display:none;">
+        <p><strong>Chế độ xem bị hạn chế:</strong> Chỉ tài khoản có vai trò <strong>Moderator</strong> mới được duyệt/từ chối nội dung và xử lý báo cáo. Hãy đăng nhập tài khoản <code>mod@studyshare.vn</code> (mật khẩu <code>123</code>) hoặc bấm nút <strong>Test Moderator</strong> ở thanh trên.</p>
+      </div>
+
+      <div id="mod-content">
+        <div class="stats" id="mod-stats"></div>
+
+        <h3>Hàng chờ kiểm duyệt tài liệu</h3>
+        <div id="pending-list" style="margin-bottom:20px;"></div>
+
+        <h3>Danh sách báo cáo nội dung</h3>
+        <div id="report-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const KEYS = {
+      users: "sim_studyshare_users",
+      session: "sim_studyshare_session",
+      docs: "sim_studyshare_docs",
+      saved: "sim_studyshare_saved",
+      reports: "sim_studyshare_reports"
+    };
+
+    function seedData() {
+      if (!localStorage.getItem(KEYS.users)) {
+        localStorage.setItem(KEYS.users, JSON.stringify([
+          { id: 1, name: "Quản Trị Viên", email: "mod@studyshare.vn", username: "mod", password: "123", role: "moderator" },
+          { id: 2, name: "Học Viên A", email: "user@studyshare.vn", username: "usera", password: "123", role: "user" }
+        ]));
+      }
+      if (!localStorage.getItem(KEYS.docs)) {
+        localStorage.setItem(KEYS.docs, JSON.stringify([
+          { id: 101, title: "Tổng hợp HTML5 & CSS3 Responsive", topic: "Lập trình Web", visibility: "Public", status: "approved", author: "Học Viên A", downloads: 42, createdAt: 1700000001 },
+          { id: 102, title: "Thiết kế ERD & Chuẩn hóa CSDL", topic: "Cơ sở dữ liệu", visibility: "Public", status: "approved", author: "Học Viên A", downloads: 29, createdAt: 1700000002 },
+          { id: 103, title: "Ghi chú ôn tập nhóm bạn thân", topic: "Friends", visibility: "Friends", status: "approved", author: "Học Viên A", downloads: 11, createdAt: 1700000003 },
+          { id: 104, title: "Sổ tay cá nhân chưa hoàn thiện", topic: "Kỹ năng học tập", visibility: "Only Me", status: "pending", author: "Học Viên A", downloads: 3, createdAt: 1700000004 }
+        ]));
+      }
+      if (!localStorage.getItem(KEYS.saved)) {
+        localStorage.setItem(KEYS.saved, JSON.stringify([101]));
+      }
+      if (!localStorage.getItem(KEYS.reports)) {
+        localStorage.setItem(KEYS.reports, JSON.stringify([
+          { id: 201, docId: 102, docTitle: "Thiết kế ERD & Chuẩn hóa CSDL", reason: "Cần cập nhật thêm ví dụ SQL", status: "open" }
+        ]));
+      }
+    }
+
+    function getSession() {
+      return JSON.parse(localStorage.getItem(KEYS.session) || "null");
+    }
+
+    function getRole() {
+      const s = getSession();
+      return s ? s.role : "guest";
+    }
+
+    function openPanel(name) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("nav-" + name).classList.add("active");
+      document.getElementById("panel-" + name).classList.add("active");
+      renderAll();
+    }
+
+    function quickSwitchRole(role) {
+      if (role === "guest") {
+        localStorage.removeItem(KEYS.session);
+      } else {
+        const users = JSON.parse(localStorage.getItem(KEYS.users) || "[]");
+        const found = users.find(u => u.role === role);
+        if (found) {
+          localStorage.setItem(KEYS.session, JSON.stringify({
+            id: found.id, name: found.name, email: found.email, role: found.role
+          }));
+        }
+      }
+      renderAll();
+    }
+
+    function logout() {
+      localStorage.removeItem(KEYS.session);
+      renderAll();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const idInput = document.getElementById("login-id").value.trim().toLowerCase();
+      const passInput = document.getElementById("login-pass").value;
+      const users = JSON.parse(localStorage.getItem(KEYS.users) || "[]");
+      const user = users.find(u =>
+        (u.email.toLowerCase() === idInput || u.username.toLowerCase() === idInput) &&
+        u.password === passInput
+      );
+      if (!user) return alert("Sai tài khoản hoặc mật khẩu!");
+      localStorage.setItem(KEYS.session, JSON.stringify({
+        id: user.id, name: user.name, email: user.email, role: user.role
+      }));
+      alert(`Đăng nhập thành công (${user.role.toUpperCase()})`);
+      openPanel(user.role === "moderator" ? "mod" : "docs");
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const password = document.getElementById("reg-pass").value;
+      const users = JSON.parse(localStorage.getItem(KEYS.users) || "[]");
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        return alert("Email đã tồn tại!");
+      }
+      users.push({
+        id: Date.now(), name, email,
+        username: email.split("@")[0],
+        password, role: "user"
+      });
+      localStorage.setItem(KEYS.users, JSON.stringify(users));
+      alert("Đăng ký thành công với vai trò USER!");
+      e.target.reset();
+    }
+
+    function handleShareDoc(e) {
+      e.preventDefault();
+      const role = getRole();
+      if (role === "guest") return alert("Vui lòng đăng nhập để chia sẻ tài liệu!");
+      const session = getSession();
+      const docs = JSON.parse(localStorage.getItem(KEYS.docs) || "[]");
+      docs.unshift({
+        id: Date.now(),
+        title: document.getElementById("doc-title").value.trim(),
+        topic: document.getElementById("doc-topic").value,
+        visibility: document.getElementById("doc-visibility").value,
+        status: role === "moderator" ? "approved" : "pending",
+        author: session.name,
+        downloads: 0,
+        createdAt: Date.now()
+      });
+      localStorage.setItem(KEYS.docs, JSON.stringify(docs));
+      e.target.reset();
+      alert("Đã gửi tài liệu!");
+      renderAll();
+    }
+
+    function resetFilters() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("topic-filter").value = "all";
+      document.getElementById("sort-select").value = "newest";
+      renderDocs();
+    }
+
+    function toggleSaveDoc(docId) {
+      if (getRole() === "guest") return alert("Khách thăm cần đăng nhập để lưu tài liệu!");
+      const saved = JSON.parse(localStorage.getItem(KEYS.saved) || "[]");
+      const idx = saved.indexOf(docId);
+      if (idx >= 0) saved.splice(idx, 1);
+      else saved.push(docId);
+      localStorage.setItem(KEYS.saved, JSON.stringify(saved));
+      renderDocs();
+    }
+
+    function downloadDoc(docId) {
+      const docs = JSON.parse(localStorage.getItem(KEYS.docs) || "[]");
+      const doc = docs.find(d => d.id === docId);
+      if (!doc) return;
+      doc.downloads += 1;
+      localStorage.setItem(KEYS.docs, JSON.stringify(docs));
+      alert(`Đang mở/tải: "${doc.title}" (Lượt tải: ${doc.downloads})`);
+      renderDocs();
+    }
+
+    function reportDoc(docId) {
+      if (getRole() === "guest") return alert("Vui lòng đăng nhập để báo cáo nội dung!");
+      const reason = prompt("Nhập lý do báo cáo tài liệu:");
+      if (!reason || !reason.trim()) return;
+      const docs = JSON.parse(localStorage.getItem(KEYS.docs) || "[]");
+      const doc = docs.find(d => d.id === docId);
+      const reports = JSON.parse(localStorage.getItem(KEYS.reports) || "[]");
+      reports.unshift({
+        id: Date.now(),
+        docId,
+        docTitle: doc ? doc.title : "Tài liệu #" + docId,
+        reason: reason.trim(),
+        status: "open"
+      });
+      localStorage.setItem(KEYS.reports, JSON.stringify(reports));
+      alert("Đã gửi báo cáo tới Moderator!");
+      renderMod();
+    }
+
+    function moderateDoc(docId, nextStatus) {
+      if (getRole() !== "moderator") return alert("Chỉ Moderator mới có quyền này!");
+      const docs = JSON.parse(localStorage.getItem(KEYS.docs) || "[]");
+      const doc = docs.find(d => d.id === docId);
+      if (!doc) return;
+      doc.status = nextStatus;
+      localStorage.setItem(KEYS.docs, JSON.stringify(docs));
+      renderAll();
+    }
+
+    function resolveReport(reportId, action) {
+      if (getRole() !== "moderator") return alert("Chỉ Moderator mới có quyền này!");
+      const reports = JSON.parse(localStorage.getItem(KEYS.reports) || "[]");
+      const rep = reports.find(r => r.id === reportId);
+      if (!rep) return;
+      rep.status = action;
+      if (action === "rejected") {
+        const docs = JSON.parse(localStorage.getItem(KEYS.docs) || "[]");
+        const doc = docs.find(d => d.id === rep.docId);
+        if (doc) doc.status = "rejected";
+        localStorage.setItem(KEYS.docs, JSON.stringify(docs));
+      }
+      localStorage.setItem(KEYS.reports, JSON.stringify(reports));
+      renderAll();
+    }
+
+    function renderHeader() {
+      const session = getSession();
+      const role = getRole();
+      const infoEl = document.getElementById("current-user-info");
+      const badgeEl = document.getElementById("current-role-badge");
+      const logoutBtn = document.getElementById("btn-logout");
+      const shareBox = document.getElementById("share-box");
+
+      if (!session) {
+        infoEl.innerHTML = "Đang xem với tư cách <strong>Khách thăm (Guest)</strong>";
+        badgeEl.textContent = "GUEST";
+        badgeEl.className = "badge";
+        logoutBtn.style.display = "none";
+        shareBox.style.display = "none";
+      } else {
+        infoEl.innerHTML = `Xin chào <strong>${session.name}</strong> (${session.email})`;
+        badgeEl.textContent = role.toUpperCase();
+        badgeEl.className = role === "moderator" ? "badge mod" : "badge";
+        logoutBtn.style.display = "inline-block";
+        shareBox.style.display = "block";
+      }
+    }
+
+    function renderDocs() {
+      const role = getRole();
+      const session = getSession();
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const topic = document.getElementById("topic-filter").value;
+      const sort = document.getElementById("sort-select").value;
+      const saved = JSON.parse(localStorage.getItem(KEYS.saved) || "[]");
+      let docs = JSON.parse(localStorage.getItem(KEYS.docs) || "[]");
+
+      // Phân quyền hiển thị tài liệu
+      docs = docs.filter(d => {
+        if (role === "moderator") return true;
+        if (role === "guest") return d.status === "approved" && d.visibility === "Public";
+        // role === "user"
+        if (d.status !== "approved" && d.author !== session.name) return false;
+        if (d.visibility === "Only Me") return d.author === session.name;
+        return true; // Public hoặc Friends
+      });
+
+      if (q) {
+        docs = docs.filter(d =>
+          d.title.toLowerCase().includes(q) || d.author.toLowerCase().includes(q)
+        );
+      }
+      if (topic !== "all") {
+        docs = docs.filter(d => d.topic === topic);
+      }
+
+      if (sort === "downloads") docs.sort((a, b) => b.downloads - a.downloads);
+      else if (sort === "title") docs.sort((a, b) => a.title.localeCompare(b.title, "vi"));
+      else docs.sort((a, b) => b.createdAt - a.createdAt);
+
+      const listEl = document.getElementById("doc-list");
+      if (docs.length === 0) {
+        listEl.innerHTML = `<p class="hint">Không có tài liệu phù hợp với bộ lọc hoặc quyền xem hiện tại.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = docs.map(d => {
+        const isSaved = saved.includes(d.id);
+        return `
+          <div class="doc-card">
+            <div>
+              <strong>${d.title}</strong>
+              <div class="doc-meta">
+                <span class="pill">${d.topic}</span>
+                <span class="pill">${d.visibility}</span>
+                <span class="pill ${d.status}">${d.status}</span>
+                <span>Tác giả: ${d.author}</span>
+                <span>⬇ ${d.downloads}</span>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <button class="btn btn-primary" onclick="downloadDoc(${d.id})">Mở / Tải</button>
+              <button class="btn btn-soft" onclick="toggleSaveDoc(${d.id})">${isSaved ? "Đã lưu" : "Lưu"}</button>
+              <button class="btn btn-danger" onclick="reportDoc(${d.id})">Báo cáo</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMod() {
+      const isMod = getRole() === "moderator";
+      document.getElementById("mod-guard").style.display = isMod ? "none" : "block";
+      document.getElementById("mod-content").style.display = isMod ? "block" : "none";
+      if (!isMod) return;
+
+      const docs = JSON.parse(localStorage.getItem(KEYS.docs) || "[]");
+      const reports = JSON.parse(localStorage.getItem(KEYS.reports) || "[]");
+      const pending = docs.filter(d => d.status === "pending");
+      const openReports = reports.filter(r => r.status === "open");
+
+      document.getElementById("mod-stats").innerHTML = `
+        <div class="stat-item"><div class="stat-num">${docs.length}</div><div class="stat-label">Tổng tài liệu</div></div>
+        <div class="stat-item"><div class="stat-num">${pending.length}</div><div class="stat-label">Chờ duyệt</div></div>
+        <div class="stat-item"><div class="stat-num">${docs.filter(d => d.status === "approved").length}</div><div class="stat-label">Đã duyệt</div></div>
+        <div class="stat-item"><div class="stat-num">${openReports.length}</div><div class="stat-label">Báo cáo mở</div></div>
+      `;
+
+      document.getElementById("pending-list").innerHTML = pending.length === 0
+        ? `<p class="hint">Không có tài liệu nào đang chờ duyệt.</p>`
+        : pending.map(d => `
+          <div class="item-row">
+            <div>
+              <strong>${d.title}</strong> — <span class="hint">Chủ đề: ${d.topic} | Phạm vi: ${d.visibility} | Tác giả: ${d.author}</span>
+            </div>
+            <div class="doc-actions">
+              <button class="btn btn-primary" onclick="moderateDoc(${d.id}, 'approved')">Duyệt</button>
+              <button class="btn btn-soft" onclick="moderateDoc(${d.id}, 'pending')">Yêu cầu sửa</button>
+              <button class="btn btn-danger" onclick="moderateDoc(${d.id}, 'rejected')">Loại bỏ</button>
+            </div>
+          </div>
+        `).join("");
+
+      document.getElementById("report-list").innerHTML = reports.length === 0
+        ? `<p class="hint">Chưa có báo cáo nào.</p>`
+        : reports.map(r => `
+          <div class="item-row">
+            <div>
+              <strong>${r.docTitle}</strong> — Lý do: <em>${r.reason}</em> <span class="pill">${r.status}</span>
+            </div>
+            <div class="doc-actions">
+              <button class="btn btn-soft" onclick="resolveReport(${r.id}, 'dismissed')">Bỏ qua báo cáo</button>
+              <button class="btn btn-danger" onclick="resolveReport(${r.id}, 'rejected')">Gỡ tài liệu</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderDocs();
+      renderMod();
+    }
+
+    seedData();
+    renderAll();
+  </script>
+</body>
+</html>

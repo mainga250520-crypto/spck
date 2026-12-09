@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studyshare</title>
+    <link rel="stylesheet" href="../style/dangnhap.css">
+</head>
+<body>
+    <div class="khung">
+        <div class="goc-hoc-tap">📖 STUDYSHARE</div>
+
+        <div class="dn-dk">
+            <button type="button" class="tab-btn active" id="tab-dn" onclick="switchTab('dn')">Đăng Nhập</button>
+            <button type="button" class="tab-btn" id="tab-dk" onclick="switchTab('dk')">Đăng Ký</button>
+        </div>
+
+        <form id="form-dn" class="form active" onsubmit="handleLogin(event)">
+            <div class="dtt">
+                <label class="label">Email hoặc Tên đăng nhập</label>
+                <input type="text" id="login-account" class="input" placeholder="Nhập email hoặc tên đăng nhập" required />
+            </div>
+            <div class="dtt">
+                <label class="label">Mật khẩu</label>
+                <input type="password" id="login-password" class="input" placeholder="Nhập mật khẩu" required />
+            </div>
+            <label class="ghi-nho">
+                <input type="checkbox" id="remember-me" /> Ghi nhớ đăng nhập
+            </label>
+            <button type="submit" class="submit-btn">Đăng Nhập</button>
+            <p class="hoi">Chưa có tài khoản? <a href="#" onclick="switchTab('dk'); return false;">Đăng ký</a></p>
+        </form>
+
+        <form id="form-dk" class="form" onsubmit="handleRegister(event)">
+            <div class="dtt">
+                <label class="label">Họ và tên</label>
+                <input type="text" id="reg-name" class="input" placeholder="Nhập họ và tên" required />
+            </div>
+            <div class="dtt">
+                <label class="label">Email</label>
+                <input type="email" id="reg-email" class="input" placeholder="Nhập email" required />
+            </div>
+            <div class="dtt">
+                <label class="label">Mật khẩu</label>
+                <input type="password" id="reg-password" class="input" placeholder="Tạo mật khẩu" required />
+            </div>
+            <button type="submit" class="submit-btn">Đăng Ký</button>
+            <p class="hoi">Đã có tài khoản? <a href="#" onclick="switchTab('dn'); return false;">Đăng nhập</a></p>
+        </form>
+    </div>
+
+    <script src="../js/dangnhap.js"></script>
+</body>
+</html>
