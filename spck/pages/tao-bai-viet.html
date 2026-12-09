@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Góc học tập - Tạo bài viết</title>
+    <link rel="stylesheet" href="../style/index.css" />
+    <link rel="stylesheet" href="../style/tao-bai-viet.css" />
+  </head>
+  <body>
+    <div class="menu-dau">
+      <aside class="thanh-dieu-huong">
+        <a href="../trang-chu.html" class="thuong-hieu">
+          <div class="logo">✿</div>
+          <div>StudyShare <small>Cùng học, cùng tiến bộ</small></div>
+        </a>
+
+        <nav class="menu">
+          <a href="../pager/index.html" class="menu">
+            <span>⌂</span>Trang chủ
+          </a>
+
+          <a href="trang-ca-nhan.html" class="menu">
+            <span>♙</span>Trang cá nhân
+          </a>
+          <a href="tao-bai-viet.html" class="menu-dang-chon">
+            <span>✎</span>Tạo bài viết
+          </a>
+          <a href="kho-tai-lieu.html" class="menu">
+            <span>▤</span>Kho tài liệu
+          </a>
+          <a href="kiem-duyet.html" class="menu"> <span>✓</span>Kiểm duyệt </a>
+        </nav>
+
+        <div class="menu-cuoi">
+          <div class="anh-dai-dien">♡</div>
+          <div>
+            <b id="tenTaiKhoan">Khách truy cập</b>
+            <small id="trangThaiTaiKhoan">Chưa đăng nhập</small>
+          </div>
+          <button
+            type="button"
+            id="nutDangXuat"
+            onclick="dangXuat()"
+            style="display: none"
+          >
+            Đăng xuất
+          </button>
+        </div>
+      </aside>
+
+      <main class="noi-dung-chinh">
+        <section class="bieu-ngu">
+          <div>
+            <span class="nhan">ĐÓNG GÓP CỘNG ĐỒNG</span>
+            <h1>Tạo bài viết hoặc chia sẻ tài liệu</h1>
+            <p id="moTaNguoiDang">
+              Đăng câu hỏi thảo luận, ghi chú môn học hoặc tài liệu ôn tập cho
+              cộng đồng StudyShare.
+            </p>
+          </div>
+          <div class="minh-hoa">✎</div>
+        </section>
+
+        <section>
+          <h2>Nội dung bài viết</h2>
+          <form id="formTaoBaiViet" class="danh-sach-bai-viet">
+            <input
+              type="text"
+              id="tieuDeBaiViet"
+              placeholder="Tiêu đề bài viết (ví dụ: Tổng hợp lý thuyết C++ con trỏ)"
+              required
+            />
+
+            <select id="loaiBaiViet" required>
+              <option value="thao-luan">Bài thảo luận</option>
+              <option value="tai-lieu">Tài liệu chia sẻ</option>
+            </select>
+
+            <input
+              type="text"
+              id="monHocBaiViet"
+              placeholder="Môn học / Chủ đề (ví dụ: Lập trình C++, Toán rời rạc, CSDL)"
+            />
+
+            <textarea
+              id="noiDungBaiViet"
+              rows="6"
+              placeholder="Nhập nội dung chi tiết, tóm tắt kiến thức hoặc link tài liệu..."
+              required
+            ></textarea>
+
+            <div class="nhom-nut">
+              <button type="submit" class="nut-chinh">Đăng bài</button>
+              <a href="trang-ca-nhan.html">Quay lại trang cá nhân</a>
+            </div>
+          </form>
+        </section>
+
+        <section>
+          <h2>Bài viết gần đây của bạn</h2>
+          <div id="danhSachBaiCuaToi" class="danh-sach-bai-viet">
+            <p>Chưa có bài viết nào.</p>
+          </div>
+        </section>
+
+        <footer>
+          StudyShare © 2026 · Cùng học, cùng chia sẻ, cùng tiến bộ ♡
+        </footer>
+      </main>
+    </div>
+
+    <script src="khach-tham.js" defer></script>
+    <script src="tao-bai-viet.js" defer></script>
+  </body>
+</html>

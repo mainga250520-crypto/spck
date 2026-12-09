@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Góc học tập - trang cá nhân</title>
+    <link rel="stylesheet" href="../style/index.css" />
+    <link rel="stylesheet" href="../style/chung.css" />
+  </head>
+  <body>
+    <div class="menu-dau">
+      <aside class="thanh-dieu-huong">
+        <a href="trang-chu.html" class="thuong-hieu">
+          <div class="logo">✿</div>
+          <div>StudyShare <small>Cùng học, cùng tiến bộ</small></div>
+        </a>
+
+        <nav class="menu">
+          <a href="../pager/index.html" class="menu">
+            <span>⌂</span>Trang chủ
+          </a>
+
+          <a href="../pager/trang-ca-nhan.html" class="menu-dang-chon">
+            <span>♙</span>Trang cá nhân
+          </a>
+          <a href="../pager/tao-bai-viet.html" class="menu">
+            <span>✎</span>Tạo bài viết
+          </a>
+          <a href="kho-tai-lieu.html" class="menu">
+            <span>▤</span>Kho tài liệu
+          </a>
+          <a href="kiem-duyet.html" class="menu"> <span>✓</span>Kiểm duyệt </a>
+        </nav>
+
+        <div class="menu-cuoi">
+          <div class="anh-dai-dien">♡</div>
+          <div>
+            <b id="tenTaiKhoan">Khách truy cập</b>
+            <small id="trangThaiTaiKhoan">Chưa đăng nhập</small>
+          </div>
+        </div>
+      </aside>
+
+      <main class="noi-dung-chinh">
+        <section class="bieu-ngu">
+          <div>
+            <span class="nhan">HỒ SƠ HỌC TẬP</span>
+            <h1 id="tieuDeCaNhan">Xin chào, Quỳnh</h1>
+            <p id="moTaGioiThieu">
+              Sinh viên năm 2 · Thích chia sẻ ghi chú, đề cương và trao đổi bài
+              tập.
+            </p>
+          </div>
+          <div class="minh-hoa">♙</div>
+        </section>
+
+        <section>
+          <h2>Thống kê cá nhân</h2>
+          <div class="luoi-thong-ke" id="thongKeCaNhan">
+            <div class="o-thong-ke">
+              <b>4</b>
+              <p>Bài thảo luận</p>
+            </div>
+            <div class="o-thong-ke">
+              <b>3</b>
+              <p>Tài liệu chia sẻ</p>
+            </div>
+            <div class="o-thong-ke">
+              <b>5</b>
+              <p>Nội dung đã lưu</p>
+            </div>
+            <div class="o-thong-ke">
+              <b>2</b>
+              <p>Bạn bè</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Chỉnh sửa thông tin cá nhân</h2>
+          <form id="formHoSo" class="danh-sach-bai-viet">
+            <input
+              type="text"
+              id="hoTen"
+              value="Quỳnh"
+              placeholder="Tên hiển thị"
+              required
+            />
+            <input
+              type="text"
+              id="gioiThieu"
+              value="Sinh viên năm 2 · Thích chia sẻ ghi chú và đề cương."
+              placeholder="Giới thiệu bản thân..."
+            />
+            <button type="submit" class="nut-chinh">Lưu thông tin</button>
+          </form>
+        </section>
+
+        <section>
+          <h2>Kết nối bạn bè</h2>
+          <div id="danhSachBanBe" class="danh-sach-bai-viet">
+            <div class="the-bai-viet">
+              <b>Minh Anh</b>
+              <span>✓ Bạn bè</span>
+            </div>
+            <div class="the-bai-viet">
+              <b>Hoàng Nam</b>
+              <button type="button">+ Kết bạn</button>
+            </div>
+            <div class="the-bai-viet">
+              <b>Thảo Vy</b>
+              <button type="button">+ Kết bạn</button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Tài liệu đã lưu</h2>
+          <div id="danhSachDaLuu" class="danh-sach-bai-viet">
+            <div class="the-bai-viet">
+              <b>Tổng hợp lý thuyết Cơ sở dữ liệu &amp; ER</b>
+              <small>Tác giả: Hoàng Nam</small>
+            </div>
+            <div class="the-bai-viet">
+              <b>Slide ôn tập Toán rời rạc - Phần đếm</b>
+              <small>Tác giả: Thảo Vy</small>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          StudyShare © 2026 · Cùng học, cùng chia sẻ, cùng tiến bộ ♡
+        </footer>
+      </main>
+    </div>
+
+    <!-- Tạm tắt JS khi dựng giao diện; khi cần chạy chức năng thật thì bỏ comment 2 dòng dưới -->
+    <!-- <script src="khach-tham.js"></script> -->
+    <!-- <script src="trang-ca-nhan.js"></script> -->
+  </body>
+</html>
