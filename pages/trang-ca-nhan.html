@@ -4,32 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Góc học tập - trang cá nhân</title>
-    <link rel="stylesheet" href="../style/index.css" />
     <link rel="stylesheet" href="../style/chung.css" />
+    <link rel="stylesheet" href="../style/trang-ca-nhan.css" />
   </head>
   <body>
     <div class="menu-dau">
       <aside class="thanh-dieu-huong">
-        <a href="trang-chu.html" class="thuong-hieu">
+        <a href="../index.html" class="thuong-hieu">
           <div class="logo">✿</div>
           <div>StudyShare <small>Cùng học, cùng tiến bộ</small></div>
         </a>
 
         <nav class="menu">
-          <a href="../pager/index.html" class="menu">
-            <span>⌂</span>Trang chủ
-          </a>
+          <a href="../index.html" class="menu"> <span>⌂</span>Trang chủ </a>
 
-          <a href="../pager/trang-ca-nhan.html" class="menu-dang-chon">
+          <a href="./trang-ca-nhan.html" class="menu-dang-chon">
             <span>♙</span>Trang cá nhân
           </a>
-          <a href="../pager/tao-bai-viet.html" class="menu">
+          <a href="./tao-bai-viet.html" class="menu">
             <span>✎</span>Tạo bài viết
           </a>
-          <a href="kho-tai-lieu.html" class="menu">
+          <a href="./kho-tai-lieu.html" class="menu">
             <span>▤</span>Kho tài liệu
           </a>
-          <a href="kiem-duyet.html" class="menu"> <span>✓</span>Kiểm duyệt </a>
+          <a href="./kiem-duyet.html" class="menu">
+            <span>✓</span>Kiểm duyệt
+          </a>
         </nav>
 
         <div class="menu-cuoi">
@@ -38,6 +38,14 @@
             <b id="tenTaiKhoan">Khách truy cập</b>
             <small id="trangThaiTaiKhoan">Chưa đăng nhập</small>
           </div>
+          <button
+            type="button"
+            id="nutDangXuat"
+            onclick="dangXuat()"
+            style="display: none"
+          >
+            Đăng xuất
+          </button>
         </div>
       </aside>
 
@@ -100,15 +108,15 @@
           <h2>Kết nối bạn bè</h2>
           <div id="danhSachBanBe" class="danh-sach-bai-viet">
             <div class="the-bai-viet">
-              <b>Minh Anh</b>
+              <b>Phương Nga</b>
               <span>✓ Bạn bè</span>
             </div>
             <div class="the-bai-viet">
-              <b>Hoàng Nam</b>
+              <b>Ng Thuy</b>
               <button type="button">+ Kết bạn</button>
             </div>
             <div class="the-bai-viet">
-              <b>Thảo Vy</b>
+              <b>Mai Yến Nhi</b>
               <button type="button">+ Kết bạn</button>
             </div>
           </div>
@@ -133,9 +141,7 @@
         </footer>
       </main>
     </div>
-
-    <!-- Tạm tắt JS khi dựng giao diện; khi cần chạy chức năng thật thì bỏ comment 2 dòng dưới -->
-    <!-- <script src="khach-tham.js"></script> -->
-    <!-- <script src="trang-ca-nhan.js"></script> -->
+    <script src="../js/chung.js"></script>
+    <script src="../trang-ca-nhan.js"></script>
   </body>
 </html>

@@ -1,0 +1,38 @@
+.luoi-thong-ke {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.o-thong-ke {
+  background: #ffffff;
+  border: 1px solid #f5d8e2;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.o-thong-ke b {
+  display: block;
+  font-size: 24px;
+  color: #c7658b;
+}
+
+.o-thong-ke p {
+  color: #856575;
+  font-size: 13px;
+}
+
+#formHoSo {
+  background: #ffffff;
+  border: 1px solid #f5d8e2;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+#danhSachBanBe .the-bai-viet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}

@@ -1,0 +1,74 @@
+nav.menu a.menu-dang-chon {
+    background: #fce8ee;
+    color: #c7658b;
+    font-weight: 700;
+}
+
+.thuong-hieu small,
+.menu-cuoi small {
+    color: #8a6d76;
+}
+
+.tieu-de-muc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.tieu-de-muc h2 {
+    margin-bottom: 0;
+}
+
+.filter-btn.active {
+    background: #c7658b;
+    color: #ffffff;
+    border-color: #c7658b;
+    font-weight: bold;
+}
+
+.badge-open {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #fff0f5;
+    color: #c7658b;
+    border: 1px solid #f1dfe7;
+}
+
+.empty-box {
+    background: #ffffff;
+    border: 1px dashed #f1dfe7;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    color: #927f89;
+    font-size: 14px;
+}
+
+.toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #9d4e70;
+    color: #ffffff;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    box-shadow: 0 8px 20px rgba(157, 78, 112, 0.22);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 50;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}

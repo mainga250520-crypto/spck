@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyShare - Kiểm duyệt & Báo cáo</title>
+    <link rel="stylesheet" href="../style/chung.css" />
+    <link rel="stylesheet" href="../style/kiemduyet.css" />
+</head>
+
+<body>
+    <div class="menu-dau">
+        <aside class="thanh-dieu-huong">
+            <div class="thuong-hieu">
+                <div class="logo">✿</div>
+                <div>
+                    StudyShare
+                    <small>Cùng học, cùng tiến bộ</small>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <a href="trang-chu.html"><span>⌂</span> Trang chủ</a>
+                <a href="trang-ca-nhan.html"><span>♟</span> Trang cá nhân</a>
+                <a href="tao-bai-viet.html"><span>✎</span> Tạo bài viết</a>
+                <a href="khotailieu.html"><span>▤</span> Kho tài liệu</a>
+                <a href="kiemduyet.html" class="menu-dang-chon"><span>✓</span> Kiểm duyệt</a>
+            </nav>
+
+            <div class="menu-cuoi">
+                <div class="anh-dai-dien">♡</div>
+                <div>
+                    <b>Khách truy cập</b>
+                    <small>Chưa đăng nhập</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="noi-dung-chinh">
+            <div class="bieu-ngu">
+                <div>
+                    <span class="nhan">KIỂM DUYỆT & BÁO CÁO</span>
+                    <h1>Trung tâm kiểm duyệt nội dung</h1>
+                    <p>Theo dõi thống kê tài liệu, xử lý hàng chờ duyệt và phản hồi báo cáo từ cộng đồng.</p>
+                    <div class="thanh-cong-cu" style="margin-bottom: 0;">
+                        <button type="button" class="nut-chinh filter-btn active" data-filter="all">Tất cả</button>
+                        <button type="button" class="filter-btn" data-filter="pending">Chờ duyệt</button>
+                        <button type="button" class="filter-btn" data-filter="reports">Báo cáo mở</button>
+                    </div>
+                </div>
+                <div class="minh-hoa">🛡️</div>
+            </div>
+
+            <section aria-label="Thống kê kiểm duyệt">
+                <h2>Thống kê tổng quan</h2>
+                <div class="luoi-thong-ke">
+                    <div class="o-thong-ke">
+                        <b id="stat-total">0</b>
+                        <p>Tổng tài liệu</p>
+                    </div>
+                    <div class="o-thong-ke">
+                        <b id="stat-pending">0</b>
+                        <p>Chờ duyệt</p>
+                    </div>
+                    <div class="o-thong-ke">
+                        <b id="stat-approved">0</b>
+                        <p>Đã duyệt</p>
+                    </div>
+                    <div class="o-thong-ke">
+                        <b id="stat-reports">0</b>
+                        <p>Báo cáo mở</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-pending">
+                <div class="tieu-de-muc">
+                    <h2>Hàng chờ kiểm duyệt tài liệu</h2>
+                    <span class="nhan" id="pending-count">0 mục</span>
+                </div>
+                <div class="danh-sach-bai-viet" id="pending-list"></div>
+            </section>
+
+            <section id="section-reports">
+                <div class="tieu-de-muc">
+                    <h2>Danh sách báo cáo nội dung</h2>
+                    <span class="nhan" id="reports-count">0 mục</span>
+                </div>
+                <div class="danh-sach-bai-viet" id="report-list"></div>
+            </section>
+
+            <footer>StudyShare — Góc Học Tập</footer>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/kiemduyet.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,159 @@
+#gioi-thieu p {
+  color: #856575;
+  max-width: 750px;
+}
+
+.tinh-nang-noi-bat {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tinh-nang-noi-bat h2 {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.the-tinh-nang {
+  flex: 1;
+  min-width: 200px;
+  border: 1px solid #f5d8e2;
+  border-radius: 16px;
+  background-color: #ffffff;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.the-tinh-nang p {
+  color: #856575;
+}
+
+.the-tinh-nang h3 {
+  color: #c5809f;
+  font-weight: bold;
+}
+
+.the-tinh-nang:hover {
+  cursor: pointer;
+  transform: scale(1.05);
+  box-shadow: 0 12px 24px rgba(245, 216, 226, 0.5);
+  border-color: #c7658b;
+}
+
+.tieu-de-khu-vuc {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+
+.tieu-de-khu-vuc h2 {
+  margin-bottom: 4px;
+}
+
+.tieu-de-khu-vuc p {
+  margin: 0;
+  color: #856575;
+  font-size: 13px;
+}
+
+.lien-ket-xem-them {
+  color: #c7658b;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.lien-ket-xem-them:hover {
+  text-decoration: underline;
+}
+
+.the-bai-viet,
+.the-tai-lieu {
+  margin-top: 14px;
+  padding: 20px 22px;
+  border: 1px solid #f5d8e2;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(180, 105, 140, 0.08);
+}
+
+.thong-tin-bai-viet {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.anh-dai-dien-bai-viet {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #fbe8f0;
+  font-size: 20px;
+}
+
+.nguoi-dang {
+  flex: 1;
+}
+
+.nhan-cong-khai {
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #f1f8f2;
+  color: #4e8b5a;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.the-bai-viet > p {
+  margin: 6px 0 15px;
+  color: #856575;
+}
+
+.hanh-dong-khach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #f3e8ed;
+  color: #8b6878;
+  font-size: 13px;
+}
+
+.hanh-dong-khach small {
+  margin-left: auto;
+  color: #a18e97;
+}
+
+.the-tai-lieu {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.the-tai-lieu .bieu-tuong-the {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  place-items: center;
+  border-radius: 12px;
+  background: #fbe8f0;
+}
+
+.the-tai-lieu h3 {
+  margin: 0 0 3px;
+}
+
+.the-tai-lieu p {
+  margin: 0;
+  color: #856575;
+  font-size: 13px;
+}
