@@ -4,32 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Góc học tập - Tạo bài viết</title>
-    <link rel="stylesheet" href="../style/index.css" />
-    <link rel="stylesheet" href="../style/tao-bai-viet.css" />
+    <link rel="stylesheet" href="../style/chung.css">
+    <link rel="stylesheet" href="../style/tao-bai-viet.css">
   </head>
   <body>
     <div class="menu-dau">
       <aside class="thanh-dieu-huong">
-        <a href="../trang-chu.html" class="thuong-hieu">
+        <a href="../index.html" class="thuong-hieu">
           <div class="logo">✿</div>
           <div>StudyShare <small>Cùng học, cùng tiến bộ</small></div>
         </a>
 
         <nav class="menu">
-          <a href="../pages/index.html" class="menu">
+          <a href="../index.html" class="menu">
             <span>⌂</span>Trang chủ
           </a>
 
-          <a href="trang-ca-nhan.html" class="menu">
+          <a href="./trang-ca-nhan.html" class="menu">
             <span>♙</span>Trang cá nhân
           </a>
-          <a href="tao-bai-viet.html" class="menu-dang-chon">
+          <a href="./tao-bai-viet.html" class="menu-dang-chon">
             <span>✎</span>Tạo bài viết
           </a>
-          <a href="kho-tai-lieu.html" class="menu">
+          <a href="./kho-tai-lieu.html" class="menu">
             <span>▤</span>Kho tài liệu
           </a>
-          <a href="kiem-duyet.html" class="menu"> <span>✓</span>Kiểm duyệt </a>
+          <a href="./kiem-duyet.html" class="menu"> <span>✓</span>Kiểm duyệt </a>
         </nav>
 
         <div class="menu-cuoi">
@@ -76,6 +76,11 @@
               <option value="thao-luan">Bài thảo luận</option>
               <option value="tai-lieu">Tài liệu chia sẻ</option>
             </select>
+            <select id="phamViBaiViet" required>
+              <option value="Public">Phạm vi: Public (Công khai)</option>
+              <option value="Thành viên">Phạm vi: Thành viên</option>
+              <option value="only me">Phạm vi: Chỉ mình tôi</option>
+            </select>
 
             <input
               type="text"
@@ -97,11 +102,108 @@
           </form>
         </section>
 
-        <section>
-          <h2>Bài viết gần đây của bạn</h2>
-          <div id="danhSachBaiCuaToi" class="danh-sach-bai-viet">
-            <p>Chưa có bài viết nào.</p>
+        <section id="bai-viet-cong-khai">
+          <h2>Bài viết & Thảo luận cộng đồng</h2>
+         <div class="thanh-cong-cu">
+        <input
+          type="text"
+          placeholder="🔎 Tìm kiếm tiêu đề, nội dung, môn học hoặc người đăng..."
+        />
+        <select>
+          <option value="tat-ca">Tất cả chủ đề</option>
+          <option value="Lập trình web">Lập trình Web</option>
+          <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+          <option value="Toán rời rạc">Toán rời rạc</option>
+          <option value="Tài liệu ôn thi">Tài liệu ôn thi</option>
+          <option value="da-luu">🔖 Bài đã lưu</option>
+          <option value="cua-toi">♙ Bài của tôi</option>
+        </select>
+        <select>
+          <option value="moi-nhat">Sắp xếp: Mới nhất</option>
+          <option value="nhieu-thich">Sắp xếp: Nhiều lượt thích</option>
+          <option value="nhieu-binh-luan">Sắp xếp: Nhiều bình luận</option>
+        </select>
+      </div>
+
+      <div class="danh-sach-bai-viet">
+        <!-- Bài viết 1 -->
+        <article class="the-bai-viet">
+          <h3>Cùng chia sẻ kinh nghiệm học HTML và CSS nhé!</h3>
+          <span class="meta-bai-viet">
+            Đăng bởi <b>Thành viên StudyShare</b> · 2 giờ trước · Chủ đề:
+            <b>Lập trình Web</b> · Phạm vi: <b>Public</b>
+          </span>
+          <p class="noi-dung-bai">
+            Mọi người thường bắt đầu học thiết kế giao diện web từ đâu? Cùng
+            tham khảo những kinh nghiệm học tập được chia sẻ trong cộng đồng.
+            Theo mình thì nên nắm chắc cấu trúc thẻ ngữ nghĩa HTML trước, sau đó
+            luyện Flexbox và Grid qua các giao diện thực tế.
+          </p>
+          <div class="tai-lieu-dinh-kem">
+            ▤ Tài liệu đính kèm:
+            <b>Tài liệu nhập môn HTML &amp; Ghi chú CSS cơ bản</b>
           </div>
+
+          <div class="hang-nut">
+            <button type="button">♡ Thích (15)</button>
+            <button type="button">💬 Bình luận (0)</button>
+            <button type="button">🔖 Lưu bài</button>
+            <button type="button">↗ Chia sẻ</button>
+          </div>
+
+          <div class="khung-binh-luan">
+            <form class="form-gui-binh-luan">
+              <input
+                type="text"
+                placeholder="Viết bình luận thảo luận cùng mọi người..."
+              />
+              <button type="submit" class="nut-chinh">Gửi</button>
+            </form>
+          </div>
+        </article>
+
+        <!-- Bài viết 2 -->
+        <article class="the-bai-viet">
+          <h3>Chia sẻ cách ôn tập môn Cơ sở dữ liệu</h3>
+          <span class="meta-bai-viet">
+            Đăng bởi <b>Thành viên StudyShare</b> · 4 giờ trước · Chủ đề:
+            <b>Cơ sở dữ liệu</b> · Phạm vi: <b>Public</b>
+          </span>
+          <p class="noi-dung-bai">
+            Tổng hợp kiến thức về mô hình ERD, khóa chính, khóa ngoại và các câu
+            lệnh truy vấn SQL cơ bản (SELECT, JOIN, GROUP BY) để mọi người cùng
+            tham khảo trước kỳ thi giữa kỳ.
+          </p>
+          <div class="tai-lieu-dinh-kem">
+            ▤ Tài liệu đính kèm: <b>Tong_hop_ERD_va_SQL_co_ban.pdf</b>
+          </div>
+
+          <div class="hang-nut">
+            <button type="button" class="nut-chinh">♥ Thích (22)</button>
+            <button type="button">💬 Bình luận (0)</button>
+            <button type="button" class="nut-chinh">✓ Đã lưu</button>
+            <button type="button">↗ Chia sẻ</button>
+          </div>
+
+          <div class="khung-binh-luan">
+            <form class="form-gui-binh-luan">
+              <input
+                type="text"
+                placeholder="Viết bình luận thảo luận cùng mọi người..."
+              />
+              <button type="submit" class="nut-chinh">Gửi</button>
+            </form>
+              <p>
+                Cảm ơn bạn đã chia sẻ, phần khóa ngoại và chuẩn hóa bảng rất
+                hữu ích ạ!
+              </p>
+              <form class="form-tra-loi">
+                <input type="text" placeholder="Trả lời bình luận này..." />
+                <button type="submit">Trả lời</button>
+              </form>
+            </div>
+          </div>
+        </article>
         </section>
 
         <footer>
@@ -110,7 +212,7 @@
       </main>
     </div>
 
-    <script src="khach-tham.js" defer></script>
-    <script src="tao-bai-viet.js" defer></script>
+    <script src="../js/chung.js" ></script>
+    <script src="../js/tao-bai-viet.js"></script>
   </body>
 </html>

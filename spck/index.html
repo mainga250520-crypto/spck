@@ -4,24 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Góc học tập - trang chủ</title>
-    <link rel="stylesheet" href="../style/index.css" />
+    <link rel="stylesheet" href="./style/chung.css" />
+    <link rel="stylesheet" href="./style/index.css" />
   </head>
   <body>
     <div class="menu-dau">
       <aside class="thanh-dieu-huong">
-        <a href="../pager/index.html" class="thuong-hieu">
+        <a href="index.html" class="thuong-hieu">
           <div class="logo">✿</div>
           <div>StudyShare <small>Cùng học, cùng tiến bộ</small></div>
         </a>
         <nav class="menu">
-          <a href="../pages/trang-chu.html" class="menu-dang-chon">
+          <a href="./index.html" class="menu-dang-chon">
             <span>⌂</span>Trang chủ
           </a>
-          <a href="dangnhap.html" class="menu">Đăng nhập / Đăng ký</a>
-          <a href="../pages/trang-ca-nhan.html" class="menu">
+          <a href="./pages/dangnhap.html" class="menu" id="nhomNutKhach"
+            >Đăng nhập / Đăng ký</a
+          >
+          <a href="./pages/trang-ca-nhan.html" class="menu">
             <span>♙</span>Trang cá nhân
           </a>
-          <a href="tao-bai-viet.html" class="menu">
+          <a href="./pages/tao-bai-viet.html" class="menu">
             <span>✎</span>Tạo bài viết
           </a>
           <a href="kho-tai-lieu.html" class="menu">
@@ -29,12 +32,20 @@
           </a>
           <a href="kiem-duyet.html" class="menu"> <span>✓</span>Kiểm duyệt </a>
         </nav>
-        <div class="menu-cuoi">
+        <div class="menu-cuoi" id="nhomTaiKhoan" style="display: none">
           <div class="anh-dai-dien">♡</div>
           <div>
             <b id="tenTaiKhoan">Khách truy cập</b>
             <small id="trangThaiTaiKhoan">Chưa đăng nhập</small>
           </div>
+          <button
+            type="button"
+            id="nutDangXuat"
+            onclick="dangXuat()"
+            style="display: none"
+          >
+            Đăng xuất
+          </button>
         </div>
       </aside>
 
@@ -103,7 +114,10 @@
               <h2>Bài thảo luận công khai</h2>
               <p>Một số bài viết Public mà khách truy cập có thể xem.</p>
             </div>
-            <a href="pages/dangnhap.html" class="lien-ket-xem-them"
+            <a
+              href="pages/dangnhap.html"
+              class="lien-ket-xem-them"
+              id="nutThamGia"
               >Đăng nhập để tham gia</a
             >
           </div>
@@ -125,7 +139,6 @@
             <div class="hanh-dong-khach">
               <span>♡ Thích</span>
               <span>💬 Bình luận</span>
-              <small>Đăng nhập để tương tác</small>
             </div>
           </article>
 
@@ -146,7 +159,6 @@
             <div class="hanh-dong-khach">
               <span>♡ Thích</span>
               <span>💬 Bình luận</span>
-              <small>Đăng nhập để tương tác</small>
             </div>
           </article>
         </section>
@@ -190,7 +202,7 @@
         </footer>
       </main>
     </div>
-
-    <!-- <script src="../js/trang-chu.js"></script> -->
+    <script src="./js/chung.js"></script>
+    <script src="./js/index.js"></script>
   </body>
 </html>

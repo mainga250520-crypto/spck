@@ -1,75 +1,46 @@
-const user = JSON.parse(localStorage.getItem("nguoiDungHienTai"));
-if (!user) {
-  alert("Vui lòng đăng nhập!");
-  location.href = "trang-chu.html";
-}
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof layDS !== "function") return;
 
-const layDS = (k, m) => JSON.parse(localStorage.getItem(k)) || m;
-const luuDS = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const nguoiDung = layDS("nguoiDungHienTai", null);
+  if (!nguoiDung || !nguoiDung.ten) return;
 
-function render() {
-  user.banBe = user.banBe || [];
-  document.getElementById("tieuDeCaNhan").textContent = "Xin chào, " + user.ten;
-  document.getElementById("hoTen").value = user.ten;
-  document.getElementById("gioiThieu").value = user.gioiThieu || "";
+  const tieuDe = document.getElementById("tieuDeCaNhan");
+  const moTa = document.getElementById("moTaGioiThieu");
+  const formHoSo = document.getElementById("formHoSo");
+  const oHoTen = document.getElementById("hoTen");
+  const oGioiThieu = document.getElementById("gioiThieu");
 
-  const moTaEl = document.getElementById("moTaGioiThieu");
-  if (moTaEl) {
-    moTaEl.textContent = user.gioiThieu || "Chưa có phần giới thiệu.";
-  }
+  if (tieuDe) tieuDe.textContent = "Xin chào, " + nguoiDung.ten;
+  if (moTa && nguoiDung.gioiThieu) moTa.textContent = nguoiDung.gioiThieu;
+  if (oHoTen) oHoTen.value = nguoiDung.ten;
+  if (oGioiThieu) oGioiThieu.value = nguoiDung.gioiThieu || "";
 
-  const bai = layDS("danhSachBaiViet", []);
-  const daLuu = layDS("taiLieuDaLuu", {})[user.ten] || [];
-  const counts = [
-    [
-      bai.filter((b) => b.loai === "thao-luan" && b.tacGia === user.ten).length,
-      "Bài thảo luận",
-    ],
-    [
-      bai.filter((b) => b.loai === "tai-lieu" && b.tacGia === user.ten).length,
-      "Tài liệu chia sẻ",
-    ],
-    [daLuu.length, "Nội dung đã lưu"],
-    [user.banBe.length, "Bạn bè"],
-  ];
-  document.getElementById("thongKeCaNhan").innerHTML = counts
-    .map(([n, t]) => `<div class="o-thong-ke"><b>${n}</b><p>${t}</p></div>`)
-    .join("");
+  if (!formHoSo) return;
 
-  const banGoiY = ["Minh Anh", "Hoàng Nam", "Thảo Vy"].filter(
-    (t) => t !== user.ten,
-  );
-  document.getElementById("danhSachBanBe").innerHTML = banGoiY
-    .map(
-      (t) =>
-        `<div class="the-bai-viet"><b>${t}</b> ${user.banBe.includes(t) ? "<span>✓ Bạn bè</span>" : `<button onclick="ketBan('${t}')">+ Kết bạn</button>`}</div>`,
-    )
-    .join("");
+  formHoSo.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-  const dsLuu = bai.filter((b) => daLuu.includes(b.id));
-  document.getElementById("danhSachDaLuu").innerHTML = dsLuu.length
-    ? dsLuu
-        .map(
-          (b) =>
-            `<div class="the-bai-viet"><b>${b.tieuDe}</b><small>Tác giả: ${b.tacGia}</small></div>`,
-        )
-        .join("")
-    : "<p>Chưa lưu tài liệu nào.</p>";
-}
+    const tenMoi = oHoTen ? oHoTen.value.trim() : nguoiDung.ten;
+    const gioiThieuMoi = oGioiThieu ? oGioiThieu.value.trim() : "";
 
-function ketBan(ten) {
-  if (!user.banBe.includes(ten)) user.banBe.push(ten);
-  luuDS("nguoiDungHienTai", user);
-  render();
-}
+    nguoiDung.ten = tenMoi || nguoiDung.ten;
+    nguoiDung.gioiThieu = gioiThieuMoi;
 
-document.getElementById("formHoSo").onsubmit = (e) => {
-  e.preventDefault();
-  user.ten = document.getElementById("hoTen").value.trim() || user.ten;
-  user.gioiThieu = document.getElementById("gioiThieu").value.trim();
-  luuDS("nguoiDungHienTai", user);
-  render();
-  alert("Đã lưu!");
-};
+    if (typeof luuDS === "function") {
+      luuDS("nguoiDungHienTai", nguoiDung);
+    }
 
-render();
+    if (tieuDe) tieuDe.textContent = "Xin chào, " + nguoiDung.ten;
+    if (moTa) {
+      moTa.textContent =
+        nguoiDung.gioiThieu ||
+        "Sinh viên năm 2 · Thích chia sẻ ghi chú, đề cương và trao đổi bài tập.";
+    }
+
+    if (typeof dongBoDieuHuong === "function") {
+      dongBoDieuHuong();
+    }
+
+    alert("Đã cập nhật hồ sơ!");
+  });
+});

@@ -1,64 +1,42 @@
-const layDS = (k, m) => JSON.parse(localStorage.getItem(k)) || m;
-const luuDS = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const formBaiViet = document.getElementById("formTaoBaiViet");
+const moTaNguoiDang = document.getElementById("moTaNguoiDang");
 
-const user = layDS("nguoiDungHienTai", null);
-if (!user || !user.ten) {
-  alert("Vui lòng đăng nhập trước khi tạo bài viết!");
-  location.href = "dangnhap.html";
+function layNguoiDung() {
+  const nguoiDung = layDS("nguoiDungHienTai", null);
+  if (nguoiDung && moTaNguoiDang) {
+    moTaNguoiDang.textContent = "Đang đăng dưới tên: " + nguoiDung.ten;
+  }
+  return nguoiDung;
 }
 
-function renderBai() {
-  const ds = layDS("danhSachBaiViet", []).filter((b) => b.tacGia === user.ten);
-  const moTa = document.getElementById("moTaNguoiDang");
-  if (moTa) moTa.textContent = "Đang đăng bài dưới tên: " + user.ten;
+layNguoiDung();
 
-  document.getElementById("danhSachBaiCuaToi").innerHTML = ds.length
-    ? ds
-        .map(
-          (b) => `
-      <div class="the-bai-viet">
-        <div>
-          <b>${b.tieuDe}</b>
-          <small>${b.loai === "tai-lieu" ? "Tài liệu chia sẻ" : "Bài thảo luận"}${b.monHoc ? " · " + b.monHoc : ""}</small>
-          <p>${b.noiDung}</p>
-        </div>
-        <button type="button" onclick="xoaBai('${b.id}')">Xóa</button>
-      </div>`,
-        )
-        .join("")
-    : "<p>Bạn chưa có bài viết nào.</p>";
+if (formBaiViet) {
+  formBaiViet.onsubmit = function (e) {
+    e.preventDefault();
+
+    const nguoiDung = layNguoiDung();
+    if (!nguoiDung) {
+      alert("Vui lòng đăng nhập trước khi đăng bài!");
+      return;
+    }
+
+    const baiMoi = {
+      id: Date.now(),
+      tieuDe: document.getElementById("tieuDeBaiViet").value.trim(),
+      loai: document.getElementById("loaiBaiViet").value,
+      phamVi: document.getElementById("phamViBaiViet").value,
+      monHoc: document.getElementById("monHocBaiViet").value.trim() || "Chung",
+      noiDung: document.getElementById("noiDungBaiViet").value.trim(),
+      tacGia: nguoiDung.ten,
+      ngayTao: new Date().toLocaleDateString("vi-VN"),
+    };
+
+    const danhSach = layDS("danhSachBaiViet", []);
+    danhSach.unshift(baiMoi);
+    luuDS("danhSachBaiViet", danhSach);
+
+    formBaiViet.reset();
+    alert("Đã đăng bài!");
+  };
 }
-
-function xoaBai(id) {
-  luuDS(
-    "danhSachBaiViet",
-    layDS("danhSachBaiViet", []).filter((b) => b.id !== id),
-  );
-  renderBai();
-}
-
-document.getElementById("formTaoBaiViet").onsubmit = (e) => {
-  e.preventDefault();
-  const tieuDe = document.getElementById("tieuDeBaiViet").value.trim();
-  const loai = document.getElementById("loaiBaiViet").value;
-  const monHoc = document.getElementById("monHocBaiViet").value.trim();
-  const noiDung = document.getElementById("noiDungBaiViet").value.trim();
-  if (!tieuDe || !noiDung) return;
-
-  const ds = layDS("danhSachBaiViet", []);
-  ds.unshift({
-    id: "bv_" + Date.now(),
-    tieuDe,
-    loai,
-    monHoc,
-    noiDung,
-    tacGia: user.ten,
-    ngayTao: new Date().toLocaleDateString("vi-VN"),
-  });
-  luuDS("danhSachBaiViet", ds);
-  e.target.reset();
-  alert("Đã đăng bài thành công!");
-  renderBai();
-};
-
-renderBai();
