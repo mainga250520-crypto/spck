@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff9fb;
+  color: #493740;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu-dau {
+  display: flex;
+  min-height: 100vh;
+}
+
+.thanh-dieu-huong {
+  width: 250px;
+  height: 100vh;
+  padding: 26px 16px 18px;
+  background: #ffffff;
+  border-right: 1px solid #f1dfe7;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+
+.thuong-hieu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 28px;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.thuong-hieu small {
+  display: block;
+  font-weight: normal;
+  color: #927f89;
+  font-size: 12px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  background: #fff0f5;
+  border-radius: 15px;
+  color: #c7658b;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+nav.menu {
+  display: grid;
+  gap: 7px;
+}
+
+nav.menu a {
+  align-items: center;
+  display: flex;
+  gap: 13px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  color: #796572;
+  transition: 0.2s;
+}
+
+nav.menu a span {
+  text-align: center;
+  font-size: 22px;
+  width: 24px;
+}
+
+nav.menu a:hover,
+nav.menu a.menu-dang-chon {
+  background: #fff0f5;
+  color: #c7658b;
+  font-weight: bold;
+}
+
+.menu-cuoi {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding: 14px 5px 0;
+  border-top: 1px solid #f1dfe7;
+}
+
+.menu-cuoi b {
+  display: block;
+}
+
+.menu-cuoi small {
+  display: block;
+  font-size: 12px;
+  color: #927f89;
+}
+
+.anh-dai-dien {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f8dce8;
+  color: #c7658b;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+#nutDangXuat {
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #f1dfe7;
+  background: #fff0f5;
+  color: #9d4e70;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#nutDangXuat:hover {
+  background: #f8dce8;
+  border-color: #c7658b;
+}
+
+.noi-dung-chinh {
+  flex: 1;
+  max-width: 1600px;
+  margin-left: 250px;
+  padding: 35px 36px 28px;
+}
+
+.bieu-ngu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(120deg, #fff0f5, #f8dce8);
+  box-shadow: 0 8px 28px rgba(180, 105, 140, 0.08);
+  border-radius: 22px;
+  padding: 35px 40px;
+  min-height: 235px;
+}
+
+.bieu-ngu h1 {
+  color: #9d4e70;
+  font-size: 32px;
+  margin: 10px 0;
+  line-height: 1.25;
+}
+
+.bieu-ngu p {
+  max-width: 500px;
+  color: #856575;
+  margin-bottom: 16px;
+}
+
+.bieu-ngu p:last-child {
+  margin-bottom: 0;
+}
+
+.minh-hoa {
+  font-size: 100px;
+  color: #c7658b;
+  user-select: none;
+}
+
+.nhan {
+  display: inline-block;
+  color: #c7658b;
+  background: #f8dce8;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+section {
+  padding: 35px 10px;
+}
+
+section h2 {
+  color: #c7658b;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+/* Form tạo bài viết */
+#formTaoBaiViet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #f5d8e2;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 28px rgba(180, 105, 140, 0.06);
+}
+
+#formTaoBaiViet input,
+#formTaoBaiViet select,
+#formTaoBaiViet textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #f1dfe7;
+  border-radius: 12px;
+  background: #fff9fb;
+  color: #493740;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+#formTaoBaiViet input::placeholder,
+#formTaoBaiViet textarea::placeholder {
+  color: #927f89;
+}
+
+#formTaoBaiViet input:focus,
+#formTaoBaiViet select:focus,
+#formTaoBaiViet textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #c7658b;
+  box-shadow: 0 0 0 3px rgba(248, 220, 232, 0.7);
+}
+
+#formTaoBaiViet textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.nhom-nut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nut-chinh {
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1px solid #c7658b;
+  background: #f8dce8;
+  color: #9d4e70;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}

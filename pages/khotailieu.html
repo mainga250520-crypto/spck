@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyShare - Kho tài liệu</title>
+    <link rel="stylesheet" href="../style/khotailieu.css" />
+</head>
+
+<body>
+    <div class="menu-dau">
+        <aside class="thanh-dieu-huong">
+            <a href="trang-chu.html" class="thuong-hieu">
+                <div class="logo">✿</div>
+                <div>StudyShare <small>Cùng học, cùng tiến bộ</small></div>
+            </a>
+            <nav class="menu">
+                <a href="trang-chu.html">
+                    <span>⌂</span>Trang chủ
+                </a>
+                <a href="dangnhap.html">
+                    <span>→</span>Đăng ký / Đăng nhập
+                </a>
+                <a href="trang-ca-nhan.html">
+                    <span>♙</span>Trang cá nhân
+                </a>
+                <a href="tao-bai-viet.html">
+                    <span>✎</span>Tạo bài viết
+                </a>
+                <a href="khotailieu.html" class="menu-dang-chon">
+                    <span>▤</span>Kho tài liệu
+                </a>
+                <a href="kiemduyet.html">
+                    <span>✓</span>Kiểm duyệt
+                </a>
+            </nav>
+            <div class="menu-cuoi" id="sidebar-user-box">
+                <div class="anh-dai-dien">♡</div>
+                <div>
+                    <b id="sidebar-user-name">Khách truy cập</b>
+                    <small id="sidebar-user-role">GUEST · Chưa đăng nhập</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="noi-dung-chinh">
+            <section class="bieu-ngu">
+                <div>
+                    <span class="nhan">THƯ VIỆN HỌC TẬP</span>
+                    <h1>Kho tài liệu StudyShare</h1>
+                    <p>
+                        Tìm kiếm, lọc theo chủ đề, sắp xếp và lưu trữ slide, đề cương cùng
+                        tài liệu ôn tập dành cho cộng đồng.
+                    </p>
+                    <div class="thanh-trang-thai" id="doc-auth-bar">
+                        <span id="user-status">Đang xem với tư cách <strong>Khách thăm (Guest)</strong></span>
+                        <a href="dangnhap.html" id="login-link" class="nut-phu">Đăng nhập</a>
+                        <button type="button" id="logout-btn" class="nut-canh-bao" style="display:none;"
+                            onclick="handleLogout()">Đăng xuất</button>
+                    </div>
+                </div>
+                <div class="minh-hoa">▤</div>
+            </section>
+
+            <section class="bo-loc-tai-lieu">
+                <h2>Tìm kiếm & lọc tài liệu</h2>
+                <div class="thanh-loc">
+                    <input type="text" id="search-input" class="o-nhap"
+                        placeholder="Tìm theo tên tài liệu hoặc người chia sẻ..." oninput="renderDocs()" />
+                    <select id="topic-filter" class="o-nhap" onchange="renderDocs()">
+                        <option value="all">Tất cả chủ đề</option>
+                        <option value="Lập trình Web">Lập trình Web</option>
+                        <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+                        <option value="Kỹ năng học tập">Kỹ năng học tập</option>
+                    </select>
+                    <select id="sort-select" class="o-nhap" onchange="renderDocs()">
+                        <option value="newest">Mới nhất</option>
+                        <option value="downloads">Lượt tải nhiều nhất</option>
+                        <option value="title">Tên A → Z</option>
+                    </select>
+                    <button type="button" class="nut-phu" onclick="resetFilters()">Xóa lọc</button>
+                </div>
+            </section>
+
+            <section id="share-section" class="bo-loc-tai-lieu" style="display:none;">
+                <h2>Chia sẻ tài liệu mới</h2>
+                <form id="share-form" class="thanh-loc" onsubmit="handleShareDoc(event)">
+                    <input type="text" id="doc-title" class="o-nhap" placeholder="Tên tài liệu (VD: Slide JS thuần)"
+                        required />
+                    <select id="doc-topic" class="o-nhap">
+                        <option value="Lập trình Web">Lập trình Web</option>
+                        <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+                        <option value="Kỹ năng học tập">Kỹ năng học tập</option>
+                    </select>
+                    <select id="doc-visibility" class="o-nhap">
+                        <option value="Public">Public</option>
+                        <option value="Friends">Friends</option>
+                        <option value="Only Me">Only Me</option>
+                    </select>
+                    <button type="submit" class="nut-chinh">Đăng tài liệu</button>
+                </form>
+                <p class="goi-y">Tài liệu do User đăng sẽ ở trạng thái <strong>pending</strong> chờ Moderator duyệt.</p>
+            </section>
+
+            <section class="danh-sach-tai-lieu">
+                <h2>Danh sách tài liệu</h2>
+                <div id="doc-list" class="luoi-tai-lieu"></div>
+            </section>
+
+            <footer>StudyShare © 2026 · Cùng học, cùng chia sẻ, cùng tiến bộ ♡</footer>
+        </main>
+    </div>
+
+    <script src="../js/khotailieu.js"></script>
+</body>
+
+</html>
